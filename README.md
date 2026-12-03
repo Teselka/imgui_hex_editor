@@ -21,19 +21,19 @@ Example:
 ```cpp
 static ImGuiHexEditorState hex_state;
 
-hex_state.ReadCallback = [](ImGuiHexEditorState* state, size_t offset, void* buf, size_t size) -> size_t {
+hex_state.ReadCallback = [](ImGuiHexEditorState* state, int offset, void* buf, int size) -> size_t {
   SIZE_T read;
   ReadProcessMemory(GetCurrentProcess(), (char*)state->Bytes + offset, buf, size, &read);
   return read;
 };
 
-hex_state.WriteCallback = [](ImGuiHexEditorState* state, size_t offset, void* buf, size_t size) -> size_t {
+hex_state.WriteCallback = [](ImGuiHexEditorState* state, int offset, void* buf, int size) -> size_t {
   SIZE_T write;
   WriteProcessMemory(GetCurrentProcess(), (char*)state->Bytes + offset, buf, size, &write);
   return write;
 };
 
-hex_state.GetAddressNameCallback = [](ImGuiHexEditorState* state, size_t offset, char* buf, size_t size) -> bool
+hex_state.GetAddressNameCallback = [](ImGuiHexEditorState* state, int offset, char* buf, int size) -> bool
 {
   if (offset >= 0 && offset < sizeof(ImGuiIO))
   {
